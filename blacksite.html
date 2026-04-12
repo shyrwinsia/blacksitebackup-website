@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK SITE | Tactical Data Resilience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --void-black: #050505; --sovereignty-blue: #00F0FF; }
+
+        body {
+            background-color: var(--void-black);
+            color: #9CA3AF;
+            font-family: 'JetBrains Mono', monospace;
+            scroll-behavior: smooth;
+        }
+        .heading-font { font-family: 'Michroma', sans-serif; text-transform: uppercase; letter-spacing: 0.3em; color: white; }
+
+        .section-tag {
+            font-size: 10px;
+            color: var(--sovereignty-blue);
+            font-weight: 700;
+            letter-spacing: 0.5em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .protocol-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Unified Hover State across all cards */
+        .protocol-card:hover {
+            border-color: var(--sovereignty-blue);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+            background: #0d0d0d;
+            transform: translateY(-2px);
+        }
+
+        .comparison-table th { font-family: 'Michroma', sans-serif; font-size: 9px; letter-spacing: 0.2em; color: var(--sovereignty-blue); text-align: left; padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .comparison-table td { padding: 1.5rem; font-size: 11px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        input, textarea { font-family: 'JetBrains Mono', monospace; }
+
+        nav { z-index: 9999; }
+
+        .scanline {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            z-index: 5;
+            background: linear-gradient(0deg, rgba(0, 240, 255, 0) 0%, rgba(0, 240, 255, 0.05) 50%, rgba(0, 240, 255, 0) 100%);
+            opacity: 0.1;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+
+        /* Hyper-Glow Hover Animation */
+        .btn-tactical {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-tactical:hover {
+            background: var(--sovereignty-blue);
+            color: #050505;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 10px rgba(0, 240, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-tactical::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-tactical:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body x-data="{ annual: false }">
+
+    <nav class="fixed top-0 w-full py-6 px-10 flex justify-between items-center bg-black/90 border-b border-white/10 backdrop-blur-md">
+        <div class="heading-font text-xs md:text-sm tracking-[0.5em] text-[#00F0FF]">BLACK SITE</div>
+        <div class="hidden md:flex space-x-10 text-[9px] font-bold tracking-[0.3em] uppercase text-gray-400">
+            <a href="#protocols" class="hover:text-[#00F0FF] transition-colors">Protocol Levels</a>
+            <a href="#vault" class="hover:text-[#00F0FF] transition-colors">The Vault</a>
+            <a href="#matrix" class="hover:text-[#00F0FF] transition-colors">Mission Parameters</a>
+            <a href="#tiers" class="hover:text-[#00F0FF] transition-colors">Select Protocol</a>
+        </div>
+    </nav>
+    <section class="relative min-h-screen flex flex-col justify-center items-center text-center px-6 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
+             class="w-full h-full object-cover opacity-20 grayscale" alt="Background">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050505] via-transparent to-[#050505]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050505_100%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl">
+        <span class="section-tag mb-4">[ SYSTEM_STATUS: ONLINE ]</span>
+
+        <h1 class="heading-font text-2xl md:text-3xl mb-6 tracking-[0.4em] leading-tight uppercase text-white">Backups Save Data.<br>We Restore Business.</span>
+        </h1>
+
+        <p class="text-[9px] md:text-[11px] text-gray-500 max-w-xl mx-auto mb-14 tracking-[0.25em] leading-loose uppercase">
+             When the network fails, the Protocol begins. Elite system restoration by <span class="text-white font-bold">Tactical Operatives</span> for high-stakes enterprise.
+        </p>
+
+        <a href="#tiers" class="btn-tactical inline-block border border-[#00F0FF] px-12 py-5 text-[10px] font-bold tracking-[0.5em] uppercase">
+            Initiate Protocol
+        </a>
+    </div>
+
+    <div class="absolute bottom-10 right-10 text-left hidden md:block">
+        <div class="text-[8px] text-gray-700 tracking-[0.3em] uppercase">Sector: SG_HQ</div>
+        <div class="text-[8px] text-[#00F0FF]/40 tracking-[0.3em] uppercase">Authorized Access Only</div>
+    </div>
+</section>
+
+    <section class="py-24 bg-[#080808] px-6 border-y border-white/5">
+        <div class="max-w-4xl mx-auto">
+            <span class="section-tag">[ 01_THREAT_ASSESSMENT ]</span>
+            <h2 class="heading-font text-2xl text-white mb-10">The Business Heart Attack.</h2>
+            <p class="text-lg leading-relaxed text-gray-400 italic border-l-4 border-[#00F0FF] pl-8">
+                A corrupted mission-critical system isn't a glitch; it’s a <span class="text-white font-bold uppercase">Business Heart Attack.</span>
+                Every second your system is flatlined, your revenue bleeds. Full recovery is near-impossible without expertise. When your infrastructure suffers a catastrophic stroke, you don't need a support ticket.
+                <span class="text-[#00F0FF]">You need a pulse, fast.</span>
+            </p>
+        </div>
+    </section>
+    <section id="protocols" class="py-24 px-6 max-w-7xl mx-auto">
+        <span class="section-tag">[ 02_RESPONSE_PROTOCOLS ]</span>
+        <h2 class="heading-font text-2xl text-white mb-10">The Protocol Levels</h2>
+
+        <div class="grid md:grid-cols-3 gap-0 border border-white/10">
+            <div class="protocol-card p-10">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="heading-font text-[10px] text-[#00F0FF]">P-01 // GHOST</h3>
+                    <span class="text-[8px] text-gray-600 font-bold tracking-widest uppercase">[ SIGNAL INTELLIGENCE ]</span>
+                </div>
+                <p class="text-[10px] leading-6 text-gray-400">
+                    <span class="text-white font-bold block mb-2 uppercase text-[9px]">Backups just sit there. GHOST hunts.</span>
+                    While standard backups sync corruption, our Sync-Freeze triggers the moment an anomaly is detected. We don't just save data; we protect its integrity in our offshore vault.
+                </p>
+            </div>
+
+            <div class="protocol-card p-10">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="heading-font text-[10px] text-[#00F0FF]">P-02 // SPECTRE</h3>
+                    <span class="text-[8px] text-gray-600 font-bold tracking-widest uppercase">[ KINETIC LOGISTICS ]</span>
+                </div>
+                 <p class="text-[10px] leading-6 text-gray-400">
+                    <span class="text-white font-bold block mb-2 uppercase text-[9px]">Backups wait for the internet. SPECTRE moves.</span>When the grid is down, connectivity is a gamble. We execute Sneakernet Extraction—physical, encrypted hardware is delivered to your server room within hours, bypassing the web.
+                </p>
+            </div>
+
+            <div class="protocol-card p-10">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="heading-font text-[10px] text-[#00F0FF]">P-03 // PHANTOM</h3>
+                    <span class="text-[8px] text-gray-600 font-bold tracking-widest uppercase">[ DIRECT INTERVENTION ]</span>
+                </div>
+               <p class="text-[10px] leading-6 text-gray-400">
+                    <span class="text-white font-bold block mb-2 uppercase text-[9px]">Backups are files. PHANTOM is an environment.</span> </span>A backup gives you a folder; we give you a functional business. While your system is dark, the Phantom is live. Your team can continue their mission. No interruptions. Zero downtime. Total continuity.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="vault" class="py-24 bg-[#0F0F0F] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="section-tag">[ 03_HARDWARE_SPEC ]</span>
+                    <h2 class="text-2xl text-white mb-8 heading-font">The Vault</h2>
+                    <p class="mb-10 text-sm leading-7 text-gray-400">
+                        Our proprietary local NAS units are hardened against EMP and physical tampering. This is not a consumer drive. This is your enterprise's last line of defense.
+                    </p>
+                    <div class="space-y-4 font-mono text-xs">
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-gray-500 uppercase">Architecture</span>
+                            <span class="text-white">Liquid-Cooled NVMe Array</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-gray-500 uppercase">Encryption</span>
+                            <span class="text-white">AES-256-GCM / Quantum-Ready</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-gray-500 uppercase">Transfer Rate</span>
+                            <span class="text-white">40Gbps SFP+ Direct Link</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-gray-500 uppercase">Chassis</span>
+                            <span class="text-white">Grade-5 Titanium Shell</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1627135190425-754d8d5ef117?q=80&w=774&auto=format&fit=crop" style=" height: 400px;   object-fit: cover;
+  object-position: center; "
+                         class="w-full grayscale brightness-50 border border-[#00F0FF]/30" alt="Hardware">
+                    <div class="absolute -bottom-4 -right-4 bg-[#00F0FF] text-[#0A0A0A] p-4 text-[10px] font-bold tracking-tighter uppercase">
+                        Unit: RS-V1 // Hardened
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="matrix" class="py-24 px-6 max-w-7xl mx-auto overflow-x-auto">
+        <span class="section-tag">[ 04_MISSION_PARAMETERS ]</span>
+        <h2 class="heading-font text-2xl text-white mb-10">Mission Capabilities Matrix</h2>
+        <table class="w-full comparison-table text-left border border-white/10">
+            <thead class="bg-[#0a0a0a]">
+                <tr>
+                    <th>Capabilities</th>
+                    <th>P-01 // GHOST</th>
+                    <th>P-02 // SPECTRE</th>
+                    <th>P-03 // PHANTOM</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-400">
+                <tr><td class="text-white font-bold uppercase tracking-widest text-[10px]">Primary Protocol</td><td>Data Mirroring</td><td>Hybrid Backup</td><td>Total System Takeover</td></tr>
+                <tr><td class="text-white font-bold uppercase tracking-widest text-[10px]">The Sneakernet</td><td>N/A (Best Effort)</td><td>Priority Courier</td><td>Tactical Deployment</td></tr>
+                <tr><td class="text-white font-bold uppercase tracking-widest text-[10px]">Hardware</td><td>Cloud Only</td><td>Standard Recovery NAS</td><td>High-Perf "Command" NAS</td></tr>
+                <tr><td class="text-white font-bold uppercase tracking-widest text-[10px]">Encryption</td><td>AES-128-GCM</td><td>AES-256-GCM / Quantum-Ready</td><td>AES-256-GCM / Quantum-Ready</td></tr>
+                <td class="text-white font-bold uppercase tracking-widest text-[10px]">Department Isolation</td><td>None</td><td>Logical Isolation</td><td>Drive Isolation</td></tr>
+                <tr><td class="text-white font-bold uppercase tracking-widest text-[10px]">Sovereignty Site</td><td>SG Mirror</td><td>PH Local + SG Mirror</td><td>High-Perf PH Local + SG Mirror</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="tiers" class="py-24 px-6 bg-[#0A0A0A]">
+        <div class="text-center mb-20">
+            <span class="section-tag">[ 05_TIERED_PROTOCOLS ]</span>
+            <h2 class="heading-font text-2xl text-white mt-6 mb-4 uppercase tracking-[0.3em]">Select Protocol Level</h2>
+            <p class="text-[10px] text-gray-600 uppercase tracking-[0.2em]">Deployment costs for the PH_SITE Operational Sector</p>
+        </div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="protocol-card p-12 flex flex-col justify-between h-[420px] border border-white/5 relative overflow-hidden">
+                <div>
+                    <h3 class="heading-font text-[10px] mb-4 text-[#00F0FF]">P-01 // GHOST</h3>
+                    <p class="text-[9px] text-gray-500 mb-8 tracking-widest uppercase">Continuous Monitoring</p>
+                    <ul class="text-[9px] text-gray-400 space-y-3 uppercase tracking-tighter mb-10">
+                        <li class="border-b border-white/5 pb-2">○ 24/7 Ghost-Mirroring (SG Vault)</li>
+                        <li class="border-b border-white/5 pb-2">○ Near-Zero Latency Delta Sync</li>
+                        <li class="border-b border-white/5 pb-2">○ Encrypted Audit Logs</li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-[#00F0FF]/10">
+                    <div class="text-[8px] text-gray-600 mb-2 tracking-[0.2em] uppercase">Monthly Retainer</div>
+                    <div class="text-3xl text-white heading-font">
+                        ₱<span x-text="annual ? '3,999' : '4,999'"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="protocol-card p-12 flex flex-col justify-between h-[420px] border border-[#00F0FF]/20 bg-[#0d0d0d] shadow-[0_0_30px_rgba(0,240,255,0.05)] relative overflow-hidden">
+                <div>
+                    <h3 class="heading-font text-[10px] mb-4 text-[#00F0FF]">P-02 // SPECTRE</h3>
+                    <p class="text-[9px] text-gray-500 mb-8 tracking-widest uppercase">Rapid Extraction</p>
+                    <ul class="text-[9px] text-gray-400 space-y-3 uppercase tracking-tighter mb-10">
+                        <li class="border-b border-white/5 pb-2">● Includes All GHOST Protocols</li>
+                        <li class="border-b border-white/5 pb-2">● On-Demand Sneakernet Deployment</li>
+                        <li class="border-b border-white/5 pb-2">● Physical Handshake Recovery</li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-[#00F0FF]/10">
+                    <div class="text-[8px] text-[#00F0FF]/60 mb-2 tracking-[0.2em] uppercase">Standard Deployment</div>
+                    <div class="text-3xl text-white heading-font">
+                        ₱<span x-text="annual ? '11,999' : '14,999'"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="protocol-card p-12 flex flex-col justify-between h-[420px] border border-white/5 relative overflow-hidden">
+                <div>
+                    <h3 class="heading-font text-[10px] mb-4 text-[#00F0FF]">P-03 // PHANTOM</h3>
+                    <p class="text-[9px] text-gray-500 mb-8 tracking-widest uppercase">Full Reanimation</p>
+                    <ul class="text-[9px] text-gray-400 space-y-3 uppercase tracking-tighter mb-10">
+                        <li class="border-b border-white/5 pb-2">⚡ Spectre Virtualization Environment</li>
+                        <li class="border-b border-white/5 pb-2">⚡ Leased Command Unit Hardware</li>
+                        <li class="border-b border-white/5 pb-2">⚡ 15-Min Operational Reanimation</li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-[#00F0FF]/10">
+                    <div class="text-[8px] text-gray-600 mb-2 tracking-[0.2em] uppercase">High-Intensity Ops</div>
+                    <div class="text-3xl text-white heading-font">
+                        ₱<span x-text="annual ? '35,999' : '44,999'"></span><span class="text-[10px] text-[#00F0FF]">+</span>
+                    </div>
+                </div>
+            </div>
+        <div>
+    </section>
+
+
+    <section id="operative" class="py-32 px-6 text-center">
+        <div class="max-w-3xl mx-auto p-1 bg-[#0a0a0a] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative">
+
+            <div class="bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] p-12 md:p-16 border border-white/5 relative overflow-hidden">
+
+                <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="section-tag mb-2">[ 06_COMM_CHANNEL ]</span>
+                    <h2 class="heading-font text-white text-2xl mb-6 uppercase tracking-[0.4em]">Contact Operative</h2>
+                    <p class="text-[10px] mb-12 text-gray-500 uppercase tracking-[0.3em] font-bold">Secure line open. Await extraction instructions.</p>
+
+                    <form class="space-y-6">
+                        <div class="relative group">
+                            <input type="text" placeholder="IDENTITY_IDENTIFIER"
+                                   class="w-full bg-black/60 border border-white/10 p-4 text-[10px] focus:outline-none focus:border-[#00F0FF] text-white tracking-widest placeholder:text-gray-700 transition-all">
+                            <div class="absolute right-4 top-4 text-[8px] text-gray-800 font-mono group-focus-within:text-[#00F0FF]/40 uppercase tracking-tighter">Required</div>
+                        </div>
+
+                        <div class="relative group">
+                            <textarea placeholder="INCIDENT_REPORT" rows="4"
+                                      class="w-full bg-black/60 border border-white/10 p-4 text-[10px] focus:outline-none focus:border-[#00F0FF] text-white tracking-widest placeholder:text-gray-700 transition-all"></textarea>
+                            <div class="absolute right-4 bottom-4 text-[8px] text-gray-800 font-mono group-focus-within:text-[#00F0FF]/40 uppercase tracking-tighter">Encrypted_Field</div>
+                        </div>
+
+                        <button class="btn-tactical w-full border border-[#00F0FF] text-[#00F0FF] py-5 text-[10px] font-bold tracking-[0.5em] uppercase bg-black/40">
+                            TRANSMIT SIGNAL
+                        </button>
+                    </form>
+                </div>
+
+                <div class="absolute top-2 left-2 w-1 h-1 bg-white/20 rounded-full"></div>
+                <div class="absolute top-2 right-2 w-1 h-1 bg-white/20 rounded-full"></div>
+                <div class="absolute bottom-2 left-2 w-1 h-1 bg-white/20 rounded-full"></div>
+                <div class="absolute bottom-2 right-2 w-1 h-1 bg-white/20 rounded-full"></div>
+            </div>
+        </div>
+
+        <p class="mt-8 text-[8px] text-gray-700 tracking-[0.4em] uppercase">
+            Data Transmission via <span class="text-gray-500">Secure_Socket_Layer_PH_02</span>
+        </p>
+    </section>
+
+    <footer class="py-20 px-10  bg-[#0F0F0F] border-t border-white/10 text-center">
+       <h2 class="heading-font text-2xl text-white mb-6 uppercase tracking-widest">Deploy the Black Site.</h2>
+        <p class="text-[10px] text-[#00F0FF] mb-12 tracking-[0.5em] font-bold uppercase">Tactical data resilience. Beyond backups.</p>
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-[9px] tracking-[0.4em] font-bold text-gray-600 uppercase">
+            <div>© 2026 BLACK SITE UNIT | SINGAPORE_HQ</div>
+            <div class="mt-4 md:mt-0">[ DELETION IS NOT AN OPTION ]</div>
+        </div>
+    </footer>
+
+</body>
+</html>
