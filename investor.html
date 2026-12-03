@@ -54,6 +54,7 @@
       padding: 6% 7% 6%;
       background: var(--void);
       isolation: isolate;
+      touch-action: pan-y;
     }
     .slide::after {
       content: "";
@@ -65,8 +66,8 @@
     }
     .slide.active { display: flex; flex-direction: column; }
     @keyframes slide-enter {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateX(var(--slide-enter-offset, 12px)); }
+      to { opacity: 1; transform: translateX(0); }
     }
     .slide.active > :not(.slide-footer):not(.cover-mark) {
       animation: slide-enter .38s cubic-bezier(.2,.7,.2,1) both;
@@ -666,7 +667,9 @@
       const progress = document.getElementById("progress");
       let current = 0;
       function show(index) {
+        const previous = current;
         current = Math.max(0, Math.min(slides.length - 1, index));
+        slides[current].style.setProperty("--slide-enter-offset", current >= previous ? "12px" : "-12px");
         slides.forEach((slide, i) => {
           slide.classList.toggle("active", i === current);
           slide.setAttribute("aria-hidden", i === current ? "false" : "true");
@@ -678,6 +681,24 @@
       }
       document.getElementById("prev").addEventListener("click", () => show(current - 1));
       document.getElementById("next").addEventListener("click", () => show(current + 1));
+      let swipeStart = null;
+      const isInteractiveTarget = target =>
+        target instanceof Element && target.closest("button, a, input, textarea, select, [contenteditable='true']");
+      document.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "touch" || !event.isPrimary || isInteractiveTarget(event.target)) return;
+        swipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+      }, { passive: true });
+      document.addEventListener("pointerup", event => {
+        const start = swipeStart;
+        swipeStart = null;
+        if (!start || event.pointerId !== start.pointerId || isInteractiveTarget(event.target)) return;
+        const deltaX = event.clientX - start.x;
+        const deltaY = event.clientY - start.y;
+        if (Math.abs(deltaX) >= 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+          show(current + (deltaX < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+      document.addEventListener("pointercancel", () => { swipeStart = null; }, { passive: true });
       document.addEventListener("keydown", event => {
         if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); show(current + 1); }
         if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); show(current - 1); }
